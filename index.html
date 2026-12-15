@@ -55,6 +55,10 @@ main{max-width:1120px;margin:0 auto;padding:0 20px}
 footer{background:var(--navy);color:#d6dbe4;padding:32px 20px;font-size:14px}
 footer div{max-width:1120px;margin:0 auto}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero .mark{display:none}.book{grid-template-columns:minmax(0,1fr);padding:22px}.book img{max-width:230px}.about{grid-template-columns:minmax(0,1fr)}nav .links a{margin:0 16px 0 0}}
+.trailer{margin-top:18px}
+.trailer button{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border:2px solid var(--orange);background:#fff;color:var(--navy);border-radius:999px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;min-height:44px}
+.trailer button:hover{background:var(--orange);color:#fff}
+.trailer iframe{display:block;width:100%;max-width:300px;aspect-ratio:9/16;border:0;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -75,7 +79,7 @@ footer div{max-width:1120px;margin:0 auto}
 <main>
   <section class="books" id="books">
 
-    <article class="book" id="getting-your-app-onto-the-app-store">
+    <article class="book" id="getting-your-app-onto-the-app-store" data-short="vEKvkeu4WCQ">
       <img src="covers/getting-your-app-onto-the-app-store.jpg" alt="Cover of Getting Your App onto the App Store by James Ashby" width="600" height="960">
       <div>
         <div class="num">BOOK 1</div>
@@ -96,7 +100,7 @@ footer div{max-width:1120px;margin:0 auto}
       </div>
     </article>
 
-    <article class="book" id="getting-your-book-onto-amazon">
+    <article class="book" id="getting-your-book-onto-amazon" data-short="lHwemRdRK40">
       <img src="covers/getting-your-book-onto-amazon.jpg" alt="Cover of Getting Your Book onto Amazon by James Ashby" width="600" height="960">
       <div>
         <div class="num">BOOK 2</div>
@@ -117,7 +121,7 @@ footer div{max-width:1120px;margin:0 auto}
       </div>
     </article>
 
-    <article class="book" id="getting-your-book-into-every-store">
+    <article class="book" id="getting-your-book-into-every-store" data-short="sfuPumWfqJo">
       <img src="covers/getting-your-book-into-every-store.jpg" alt="Cover of Getting Your Book into Every Store by James Ashby" width="600" height="960">
       <div>
         <div class="num">BOOK 3</div>
@@ -153,5 +157,18 @@ footer div{max-width:1120px;margin:0 auto}
 </main>
 
 <footer><div>&copy; 2026 Launch Desk Books. Store names are trademarks of their owners. These books are general guides, not legal, tax or financial advice.</div></footer>
+<script>
+document.querySelectorAll('.book[data-short]').forEach(function(b){
+  var id=b.dataset.short, buy=b.querySelector('.buy'); if(!id||!buy) return;
+  var d=document.createElement('div'); d.className='trailer';
+  var btn=document.createElement('button'); btn.type='button'; btn.innerHTML='&#9654; Watch the trailer';
+  btn.setAttribute('aria-label','Watch the trailer for '+b.querySelector('h2').textContent);
+  btn.onclick=function(){var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1';
+    f.title='Trailer: '+b.querySelector('h2').textContent;
+    f.allow='autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true; d.replaceChildren(f);};
+  d.appendChild(btn); buy.after(d);
+});
+</script>
 </body>
 </html>
