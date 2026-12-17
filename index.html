@@ -57,6 +57,9 @@ main{max-width:1120px;margin:0 auto;padding:0 20px}
 .buy .all{border:2px solid var(--navy);color:var(--navy)}
 .buy .all:hover{border-color:var(--orange);color:var(--orange)}
 .buy .soon{background:#ece5d6;color:var(--muted);cursor:default}
+.services{background:#fff;border-radius:10px;padding:34px 30px;margin:0 0 64px;box-shadow:0 12px 32px rgba(36,52,77,.12)}
+.services h2{font-size:clamp(28px,4vw,38px);margin-bottom:10px}
+.services p{max-width:44em}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:54px 0 64px;border-top:3px solid var(--navy)}
 .about h2{font-size:34px;margin-bottom:10px}
 footer{background:var(--navy);color:#d6dbe4;padding:32px 20px;font-size:14px}
@@ -72,7 +75,7 @@ footer div{max-width:1120px;margin:0 auto}
 <header>
   <nav>
     <a class="brand" href="#"><img src="logo.png" alt="" width="46" height="46"><div><b>LAUNCH DESK</b><span>BOOKS</span></div></a>
-    <div class="links"><a href="#books">Books</a><a href="#about">About</a></div>
+    <div class="links"><a href="#books">Books</a><a href="#services">Services</a><a href="#about">About</a></div>
   </nav>
   <div class="hero">
     <div>
@@ -247,6 +250,16 @@ footer div{max-width:1120px;margin:0 auto}
       </div>
     </article>
 
+  </section>
+
+  <section class="services" id="services">
+    <div class="num">SERVICES</div>
+    <h2>Want it done for you?</h2>
+    <p>If you'd rather hand the job over, Quyen, who runs Launch Desk Books, takes on a small number of books at a time on Fiverr: formatting your ebook and print interior and setting it up on KDP, Draft2Digital and IngramSpark, or turning your finished book into a natural AI audiobook made with ElevenLabs.</p>
+    <div class="buy">
+      <a class="main" href="https://www.fiverr.com/quyen1/format-and-set-up-your-self-published-book-for-kdp-d2d-and-ingramspark" rel="noopener">Book formatting and setup on Fiverr</a>
+      <a class="all" href="https://www.fiverr.com/quyen1/turn-your-book-into-a-natural-ai-audiobook-with-elevenlabs" rel="noopener">AI audiobook narration on Fiverr</a>
+    </div>
   </section>
 
   <section class="about" id="about">
